@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESSENTIAL CUTZ | Premium Barbershop & Styling</title>
+    <style>
+        /* --- Design Tokens & Reset --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --surface-color: #121212;
+            --surface-card: #1a1a1a;
+            --accent-color: #ffffff;
+            --text-main: #f5f5f5;
+            --text-muted: #888888;
+            --border-color: #262626;
+            --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-muted);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: transform 0.2s ease, opacity 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        /* --- Layout Containers --- */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        section h2 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* --- Price List --- */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .price-item {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .price-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .price-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* --- Gallery --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            background-color: var(--surface-card);
+            border-radius: 6px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-meta {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 1.5rem;
+        }
+
+        .gallery-meta h3 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Booking Form --- */
+        .booking-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* --- Footer & Contact --- */
+        footer {
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contact-info {
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-info a {
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+        }
+
+        .contact-info a:hover {
+            border-bottom-color: var(--text-main);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Mobile Optimization --- */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Essential Cutz</div>
+            <nav>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#book">Book Appointment</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+            <h1>Precision. Style.<br>Essential Quality.</h1>
+            <p>Define your aesthetic with premium cuts, sharp tapers, and precision technical styling tailored specifically to you.</p>
+            <a href="#book" class="cta-btn">Secure Your Session</a>
+        </section>
+
+        <!-- Price List Section -->
+        <section id="services">
+            <h2>Service Menu & Pricing</h2>
+            <div class="price-grid">
+                <div class="price-item">
+                    <div class="price-info">
+                        <h3>Essential Clean Cut</h3>
+                        <p>Standard precision cut, lineup, and hot towel finish.</p>
+                    </div>
+                    <div class="price-amount">GH₵ 70</div>
+                </div>
+                <div class="price-item">
+                    <div class="price-info">
+                        <h3>Skin Fade / Taper</h3>
+                        <p>Flawless gradient fading or technical modern tapers.</p>
+                    </div>
+                    <div class="price-amount">GH₵ 90</div>
+                </div>
+                <div class="price-item">
+                    <div class="price-info">
+                        <h3>Premium Hair Bleaching</h3>
+                        <p>Full technical bleaching process, including professional protective prep.</p>
+                    </div>
+                    <div class="price-amount">GH₵ 150</div>
+                </div>
+                <div class="price-item">
+                    <div class="price-info">
+                        <h3>The White Tone / Platinum</h3>
+                        <p>Advanced double-process bleaching scaled down to clean ash-white or platinum finish.</p>
+                    </div>
+                    <div class="price-amount">GH₵ 200</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery">
+            <h2>Select Your Preferred Aesthetic</h2>
+            <div class="gallery-grid">
+                <!-- Replace 'placeholder.jpg' strings with actual paths to your haircut images later -->
+                <div class="gallery-item" onclick="selectStyle('Classic High Fade')">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=600&auto=format&fit=crop" alt="High Fade">
+                    <div class="gallery-meta">
+                        <h3>Classic High Fade</h3>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="selectStyle('Low Mid Taper')">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=600&auto=format&fit=crop" alt="Taper Fade">
+                    <div class="gallery-meta">
+                        <h3>Low Mid Taper</h3>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="selectStyle('Platinum Platinum Buzz')">
+                    <img src="https://images.unsplash.com/photo-1605497746444-ac9da5848ba7?q=80&w=600&auto=format&fit=crop" alt="Platinum Blonde/White Cut">
+                    <div class="gallery-meta">
+                        <h3>Platinum / Ash White Crop</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section id="book">
+            <h2>Book Appointment</h2>
+            <div class="booking-container">
+                <!-- Replace 'YOUR_FORMSPREE_ID' with your actual Formspree endpoint string when launching -->
+                <form action="https://formspree.io/f/mojzekjr" method="POST">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="e.g., 0257300726">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="haircut">Preferred Haircut / Style</label>
+                        <select id="haircut" name="haircut" required>
+                            <option value="" disabled selected>Choose a style option</option>
+                            <option value="Classic High Fade">Classic High Fade</option>
+                            <option value="Low Mid Taper">Low Mid Taper</option>
+                            <option value="Platinum / Ash White Crop">Platinum / Ash White Crop</option>
+                            <option value="Essential Clean Cut">Essential Clean Cut</option>
+                            <option value="Other Service">Other Custom Style</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Preferred Date & Time</label>
+                        <input type="datetime-local" id="date" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Special Requirements</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Any specific details regarding your hair profile or setup..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Confirm Appointment Details</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer & Contact Details -->
+    <footer>
+        <div class="contact-info">
+            <p>Direct Hotlines: <a href="tel:0257300726">0257300726</a> or <a href="tel:0509529509">0509529509</a></p>
+            <p>General Enquiries: <a href="mailto:cutzessential@gmail.com">cutzessential@gmail.com</a></p>
+        </div>
+        <div class="copyright">
+            &copy; 2026 ESSENTIAL CUTZ. Engineered for Premium Grooming.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth action function to automatically set the selector value if a user clicks an image in the gallery.
+        function selectStyle(styleName) {
+            const selectElement = document.getElementById('haircut');
+            if (selectElement) {
+                selectElement.value = styleName;
+                document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
